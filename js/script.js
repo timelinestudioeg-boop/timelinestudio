@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Timeline Studio — Portfolio scripts
+   Framo Studio — Portfolio scripts
    Vanilla JS, no dependencies.
    ========================================================================== */
 
@@ -18,7 +18,7 @@
    -------------------------------------------------------------------------- */
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/timelinestudio.eg@gmail.com";
 const CONTACT_EMAIL = "timelinestudio.eg@gmail.com";
-const THEME_KEY = "timeline-studio-theme";
+const THEME_KEY = "framo-theme";
 
 /* --------------------------------------------------------------------------
    Pre-paint setup (runs immediately, before the body is parsed)
@@ -72,7 +72,7 @@ function initThemeToggle() {
     const isLight = theme === "light";
     toggle.setAttribute("aria-pressed", String(isLight));
     toggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
-    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#F4F7F9" : "#080F14");
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#EDEDEA" : "#0B0B0C");
   };
 
   applyTheme(root.dataset.theme);
