@@ -19,11 +19,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 
   <link rel="preload" href="assets/fonts/Framo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=framo6">
+  <link rel="stylesheet" href="css/style.css?v=framo16">
 
   <!-- Loaded in <head> (not deferred) so the saved theme is applied before first paint.
        All DOM-related setup inside the script waits for DOMContentLoaded. -->
-  <script src="js/script.js?v=framo6"></script>
+  <script src="js/script.js?v=framo16"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,12 +84,12 @@
             <span class="hero-title-line text-gradient">earns its place.</span>
           </h1>
           <div class="hero-text reveal">
-            <p>Framo is a video and motion studio in Hurghada. I take raw footage and cut it into real estate films, ads and reels that people watch to the end.</p>
+            <p>Framo is a video and motion studio in Hurghada. Our team takes raw footage and cuts it into real estate films, ads and reels that people watch to the end.</p>
             <p>Tight framing, hard cuts, one point of focus. Fast where it should be fast, quiet where it needs room.</p>
           </div>
           <div class="hero-actions reveal">
             <a class="btn btn--primary" href="#work">
-              Explore My Work
+              Explore Our Work
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
             <a class="btn btn--ghost" href="#contact">Start a Project</a>
@@ -110,24 +110,23 @@
             </div>
 
             <div class="viewer-screen">
+              <!-- Framo graphic system: big mark hard-cropped, viewfinder corners, title, timecode tags -->
               <div class="scene">
-                <span class="scene-sun"></span>
-                <span class="scene-sea"></span>
-                <span class="scene-skyline">
-                  <span style="--h: 42%; --w: 9%"></span>
-                  <span style="--h: 64%; --w: 7%"></span>
-                  <span style="--h: 50%; --w: 11%"></span>
-                  <span style="--h: 78%; --w: 8%"></span>
-                  <span style="--h: 36%; --w: 12%"></span>
-                  <span style="--h: 58%; --w: 9%"></span>
-                  <span style="--h: 46%; --w: 10%"></span>
-                </span>
+                <svg class="scene-mark" viewBox="1155 833 502 495" aria-hidden="true" focusable="false">
+                  <path d="M1656.53 926.61L1656.53 1208.67L1565.61 1208.67L1565.61 923.6L1245.92 923.6L1245.92 1034.86L1405.76 1034.86L1405.76 1125.79L1245.92 1125.79L1245.92 1208.66L1155 1208.66L1155 923.56L1245.89 832.67L1562.59 832.67L1656.53 926.61"/>
+                  <path d="M1537.21 1237.06L1537.21 1327.98L1244.44 1327.98L1155 1238.55L1155 1237.05L1537.21 1237.06"/>
+                  <path class="dot" d="M1565.6 1237.05H1656.53V1327.98H1565.6Z"/>
+                </svg>
               </div>
-              <span class="scene-sweep"></span>
-              <span class="safe-guides"></span>
+              <span class="vf" aria-hidden="true"><span class="vf-a"></span><span class="vf-b"></span><span class="vf-c"></span></span>
+              <div class="scene-title">
+                <span class="scene-kicker">Shot 01 · Take 03</span>
+                <span class="scene-line">Built frame</span>
+                <span class="scene-line">by frame.</span>
+              </div>
+              <span class="scene-tags"><span>4K</span><span>25 FPS</span><span>Final</span></span>
               <span class="letterbox letterbox--top"></span>
               <span class="letterbox letterbox--bottom"></span>
-              <span class="viewer-caption">Framo Studio</span>
             </div>
 
             <div class="edit-timeline">
@@ -162,19 +161,19 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
         <div class="about-content">
-          <p class="eyebrow reveal"><span class="eyebrow-index">01</span> About Me</p>
+          <p class="eyebrow reveal"><span class="eyebrow-index">01</span> About Us</p>
           <h2 class="section-title reveal" id="about-title">Precise. Cinematic. <span class="text-gradient">Focused.</span></h2>
           <div class="about-text reveal">
-            <p class="lead">I'm the freelance Video Editor and Motion Designer behind Framo, based in Egypt, with 1–2 years of experience working across different video styles and creative projects.</p>
-            <p>My approach starts with understanding the client's vision, audience, and objectives. From there, I shape the footage, pacing, transitions, motion elements, and visual details into a cohesive final piece.</p>
-            <p>I work across real estate videos, commercial advertisements, social media content, speed ramps, transitions, and motion graphics. I also explore AI-assisted tools to animate still images, develop visual transitions, and create additional possibilities for real estate and creative projects.</p>
-            <p>I believe effective video editing is more than assembling shots. It is about communicating an idea, maintaining the viewer's attention, and creating a visual experience that supports the purpose of the project.</p>
-            <p>My goal is to keep improving my craft while building strong, long-term creative partnerships with clients around the world.</p>
+            <p class="lead">Framo is a team of video editors and motion designers based in Egypt, with 8 years of experience across real estate, commercial, social media and motion work.</p>
+            <p>Every project starts with the client's vision, audience and objectives. From there, the team shapes the footage, pacing, transitions, motion and visual details into one cohesive final piece.</p>
+            <p>We work across real estate videos, commercial ads, social media content, speed ramps, transitions and motion graphics. We also produce AI-generated shots, animated stills and AI transitions, cut into the edit like any other footage.</p>
+            <p>We believe editing is more than assembling shots. It is about getting an idea across, holding the viewer's attention, and making every frame serve the purpose of the project.</p>
+            <p>We build long-term creative partnerships with clients around the world, one project at a time.</p>
           </div>
           <dl class="about-facts reveal">
             <div><dt>Based in</dt><dd>Hurghada, Egypt</dd></div>
-            <div><dt>Experience</dt><dd>1–2 years</dd></div>
-            <div><dt>Work model</dt><dd>Freelance · Project-based</dd></div>
+            <div><dt>Experience</dt><dd>8 years</dd></div>
+            <div><dt>Work model</dt><dd>Studio · Project-based</dd></div>
             <div><dt>Clients</dt><dd>International &amp; local</dd></div>
           </dl>
         </div>
@@ -302,99 +301,94 @@
         </header>
 
         <div class="work-grid">
-          <!-- Project 01 -->
-          <article class="project-card project-card--feature reveal">
+          <!-- Each card is one style. Click it to open every video in that style.
+               The video lists live in the <script id="work-styles"> block below. -->
+          <article class="project-card project-card--feature reveal" data-style="speed-ramps">
             <div class="project-media">
               <img src="assets/projects/speed-ramps.jpg" alt="Speed Ramps title over a modern apartment interior with an open kitchen and living area" width="1545" height="688" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="14" height="14"/><path d="M7 3h14v14"/><path d="M8.5 11v6l5-3z"/></svg></span>
               <span class="project-ratio" aria-hidden="true">16:9</span>
+              <span class="project-count" aria-hidden="true" data-style-count></span>
             </div>
             <div class="project-body">
               <p class="project-category">Video Editing · Speed Ramps</p>
               <h3 class="project-title">Speed Ramps</h3>
               <p class="project-desc">Dynamic speed ramp edits built around precise keyframing, rhythm-driven pacing, and cinematic motion flow that keeps viewers locked in.</p>
-              <a class="project-link" href="#contact" data-video-url="https://youtu.be/sipOooYQSyk" data-project-title="Speed Ramps">
-                <span class="project-link-label">Request Samples</span>
+              <button class="project-link" type="button" data-open-style="speed-ramps" aria-haspopup="dialog">
+                <span class="project-link-label" data-style-label>View videos</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+              </button>
             </div>
           </article>
-
-          <!-- Project 02 -->
-          <article class="project-card project-card--feature reveal">
+          <article class="project-card project-card--feature reveal" data-style="real-estate">
             <div class="project-media">
               <img src="assets/projects/real-estate-cinematics.jpg" alt="Interview frame from a real estate promo: a resident speaking in a warm, wood-panelled lounge with the one7 residence title on screen" width="1280" height="720" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="14" height="14"/><path d="M7 3h14v14"/><path d="M8.5 11v6l5-3z"/></svg></span>
               <span class="project-ratio" aria-hidden="true">16:9</span>
+              <span class="project-count" aria-hidden="true" data-style-count></span>
             </div>
             <div class="project-body">
-              <p class="project-category">Real Estate · AI-Assisted Visuals</p>
+              <p class="project-category">Real Estate · AI Visuals</p>
               <h3 class="project-title">Real Estate Cinematics</h3>
-              <p class="project-desc">Visual storytelling using architectural renders and AI-assisted techniques to animate still imagery, develop transitions, and create more dynamic property presentations.</p>
-              <a class="project-link" href="#contact" data-video-url="https://youtu.be/54cH2s_QisI" data-project-title="Real Estate Cinematics">
-                <span class="project-link-label">Request Samples</span>
+              <p class="project-desc">Property films built from real footage and architectural renders, with AI-animated stills and transitions.</p>
+              <button class="project-link" type="button" data-open-style="real-estate" aria-haspopup="dialog">
+                <span class="project-link-label" data-style-label>View videos</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+              </button>
             </div>
           </article>
-
-          <!-- Project 03 -->
-          <article class="project-card project-card--vertical reveal">
-            <!-- Vertical (9:16) frame shown uncropped in a 9:16 card -->
-            <div class="project-media project-media--vertical">
-              <img src="assets/projects/social-media-reels.jpg" alt="Frame from a vertical real estate reel: presenter speaking to camera in a sunlit residential courtyard" width="810" height="1440" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+          <article class="project-card project-card--collection reveal" data-style="social-reels">
+            <div class="project-media project-media--stack">
+              <span class="stack-frames">
+                <img src="assets/projects/social-media-reels.jpg" alt="Vertical real estate reel: presenter speaking to camera in a sunlit courtyard" width="810" height="1440" loading="lazy" decoding="async">
+                <img src="assets/projects/social-media-reels-2.jpg" alt="Vertical resort reel: presenter walking toward the camera past palm trees" width="480" height="854" loading="lazy" decoding="async">
+                <img src="assets/projects/social-media-reels-3.jpg" alt="Vertical resort reel: presenter on a palm-lined path with an animated title" width="810" height="1440" loading="lazy" decoding="async">
+              </span>
+              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="14" height="14"/><path d="M7 3h14v14"/><path d="M8.5 11v6l5-3z"/></svg></span>
               <span class="project-ratio" aria-hidden="true">9:16</span>
+              <span class="project-count" aria-hidden="true" data-style-count></span>
             </div>
             <div class="project-body">
               <p class="project-category">Short-Form Content</p>
               <h3 class="project-title">Social Media Reels</h3>
-              <p class="project-desc">Fast-paced social media edits built around rhythm, visual clarity, engaging transitions, and platform-friendly storytelling.</p>
-              <a class="project-link" href="#contact" data-video-url="https://youtube.com/shorts/ZaqmFOm4zRg?feature=share" data-project-title="Social Media Reels">
-                <span class="project-link-label">Request Samples</span>
+              <p class="project-desc">Vertical edits for Reels, TikTok and Shorts: a hook in the first 3 seconds, tight pacing, clear on-screen text, music-driven cuts.</p>
+              <button class="project-link" type="button" data-open-style="social-reels" aria-haspopup="dialog">
+                <span class="project-link-label" data-style-label>View videos</span>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 04 -->
-          <article class="project-card project-card--vertical reveal">
-            <div class="project-media">
-              <img src="assets/projects/social-media-reels-2.jpg" alt="Frame from a vertical resort reel: presenter walking toward the camera past palm trees under a clear blue sky" width="480" height="854" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
-              <span class="project-ratio" aria-hidden="true">9:16</span>
-            </div>
-            <div class="project-body">
-              <p class="project-category">Short-Form Content</p>
-              <h3 class="project-title">Social Media Reels</h3>
-              <p class="project-desc">Vertical edits made for Reels, TikTok, and Shorts, with tight pacing, clear on-screen text, and strong opening hooks that grab attention fast.</p>
-              <a class="project-link" href="#contact" data-video-url="https://youtube.com/shorts/tkS3JTLKn5g?feature=share" data-project-title="Social Media Reels">
-                <span class="project-link-label">Request Samples</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 05 -->
-          <article class="project-card project-card--vertical reveal">
-            <div class="project-media">
-              <img src="assets/projects/social-media-reels-3.jpg" alt="Frame from a vertical resort reel: presenter walking along a palm-lined path in front of a terracotta hotel, with an animated title on screen" width="810" height="1440" loading="lazy" decoding="async">
-              <span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
-              <span class="project-ratio" aria-hidden="true">9:16</span>
-            </div>
-            <div class="project-body">
-              <p class="project-category">Short-Form Content</p>
-              <h3 class="project-title">Social Media Reels</h3>
-              <p class="project-desc">Scroll-stopping short-form videos that blend quick cuts, smooth transitions, and music-driven timing to deliver a message in seconds.</p>
-              <a class="project-link" href="#contact" data-video-url="https://youtube.com/shorts/9fHiOc6RJoo?feature=share" data-project-title="Social Media Reels">
-                <span class="project-link-label">Request Samples</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+              </button>
             </div>
           </article>
         </div>
 
-        <p class="work-note reveal">Full video samples are being prepared for this page. In the meantime, samples relevant to your project are available on request.</p>
+        <!-- WORK STYLES: add a video to a style by adding a line to its "videos" list.
+             url: YouTube / Shorts / Vimeo link, or a .mp4 file path (e.g. "assets/videos/reel-01.mp4").
+             Vertical videos: Shorts links are detected; for anything else add "vertical": true. -->
+        <script type="application/json" id="work-styles">
+        {
+          "speed-ramps": {
+            "title": "Speed Ramps",
+            "videos": [
+              { "title": "Speed Ramps · Design Solutions", "url": "https://youtu.be/sipOooYQSyk" }
+            ]
+          },
+          "real-estate": {
+            "title": "Real Estate Cinematics",
+            "videos": [
+              { "title": "one7 Residence", "url": "https://youtu.be/54cH2s_QisI" }
+            ]
+          },
+          "social-reels": {
+            "title": "Social Media Reels",
+            "videos": [
+              { "title": "Courtyard Walkthrough", "url": "https://youtube.com/shorts/ZaqmFOm4zRg" },
+              { "title": "Resort Arrival", "url": "https://youtube.com/shorts/tkS3JTLKn5g" },
+              { "title": "Resort Title Reel", "url": "https://youtube.com/shorts/9fHiOc6RJoo" }
+            ]
+          }
+        }
+        </script>
+
+        <p class="work-note reveal">Each card is a style. Open it to watch every video made in that style.</p>
       </div>
     </section>
 
@@ -405,8 +399,8 @@
       <div class="container experience-grid">
         <header class="section-header experience-header">
           <p class="eyebrow reveal"><span class="eyebrow-index">04</span> Experience</p>
-          <h2 class="section-title reveal" id="experience-title">Experience &amp; <span class="text-gradient">Creative Development</span></h2>
-          <p class="section-intro reveal">Client work, independent projects, and ongoing skill development — each clearly labelled for what it is.</p>
+          <h2 class="section-title reveal" id="experience-title">8 Years <span class="text-gradient">Behind the Edit</span></h2>
+          <p class="section-intro reveal">Client work, studio projects, and AI production, from 2018 to now.</p>
         </header>
 
         <ol class="timeline">
@@ -415,14 +409,14 @@
             <article class="timeline-card">
               <div class="timeline-meta">
                 <span class="timeline-type timeline-type--client">Client Work</span>
-                <span class="timeline-date">Present · Exact start date to be added</span>
+                <span class="timeline-date">2018 – Present · 8 years</span>
               </div>
-              <h3 class="timeline-title">Freelance Video Editor &amp; Motion Designer</h3>
-              <p class="timeline-org">Independent / Freelance</p>
+              <h3 class="timeline-title">Video Editing &amp; Motion Design</h3>
+              <p class="timeline-org">Framo Studio</p>
               <ul class="timeline-list">
-                <li>Work on video editing projects for real clients.</li>
-                <li>Adapt editing style and visual direction to individual project requirements.</li>
-                <li>Collaborate with clients to understand briefs and refine creative ideas.</li>
+                <li>Edit and deliver video projects for clients in Egypt and abroad.</li>
+                <li>Match editing style and visual direction to each brand and brief.</li>
+                <li>Work with clients from brief to final cut, refining the idea at every round.</li>
               </ul>
             </article>
           </li>
@@ -431,11 +425,11 @@
             <span class="timeline-node" aria-hidden="true"></span>
             <article class="timeline-card">
               <div class="timeline-meta">
-                <span class="timeline-type timeline-type--project">Independent Projects</span>
-                <span class="timeline-date">Project dates to be added</span>
+                <span class="timeline-type timeline-type--project">Studio Projects</span>
+                <span class="timeline-date">Selected projects</span>
               </div>
               <h3 class="timeline-title">Real Estate &amp; Commercial Video Projects</h3>
-              <p class="timeline-org">Independent Projects</p>
+              <p class="timeline-org">Framo Studio</p>
               <ul class="timeline-list">
                 <li>Edit real estate footage and videos based on architectural renders.</li>
                 <li>Create promotional content for different visual formats.</li>
@@ -448,15 +442,15 @@
             <span class="timeline-node timeline-node--accent" aria-hidden="true"></span>
             <article class="timeline-card">
               <div class="timeline-meta">
-                <span class="timeline-type timeline-type--learning">Skill Development</span>
-                <span class="timeline-date">Ongoing</span>
+                <span class="timeline-type timeline-type--learning">AI Production</span>
+                <span class="timeline-date">Client work · Present</span>
               </div>
-              <h3 class="timeline-title">AI-Assisted Visual Exploration</h3>
-              <p class="timeline-org">Independent Creative Development</p>
+              <h3 class="timeline-title">AI Generation &amp; AI-Driven Visuals</h3>
+              <p class="timeline-org">Framo Studio</p>
               <ul class="timeline-list">
-                <li>Explore AI tools for image animation and video transitions.</li>
-                <li>Experiment with Kling AI, Nano Banana, and Seedance.</li>
-                <li>Develop new workflows that complement traditional editing and motion design.</li>
+                <li>Generate images and video shots with Kling AI, Nano Banana, and Seedance.</li>
+                <li>Bring stills to life and build AI transitions that cut cleanly into real footage.</li>
+                <li>Run AI shots through the same edit, grade, and motion pipeline as camera footage.</li>
               </ul>
             </article>
           </li>
@@ -511,6 +505,15 @@
             <h3 class="service-title">Motion Graphics &amp; Logo Animation</h3>
             <p>Motion-driven visuals, animated elements, and logo reveals that add polish and personality to video content.</p>
           </article>
+
+          <article class="service-card reveal">
+            <span class="service-num" aria-hidden="true">05</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </span>
+            <h3 class="service-title">AI Generation</h3>
+            <p>AI-generated images and video: stills brought to life, shots the camera never caught, and AI transitions cut into the edit.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -560,11 +563,11 @@
         <span class="letterbox letterbox--bottom"></span>
       </div>
       <div class="container objective-inner">
-        <p class="eyebrow reveal"><span class="eyebrow-index">07</span> Career Objective</p>
-        <h2 class="visually-hidden" id="objective-title">Career Objective</h2>
+        <p class="eyebrow reveal"><span class="eyebrow-index">07</span> The Standard</p>
+        <h2 class="visually-hidden" id="objective-title">The Standard</h2>
         <blockquote class="objective-quote reveal">
-          <p class="objective-statement">My goal is to grow as a versatile Video Editor and Motion Designer, collaborate with ambitious international brands and creative teams, and produce visual content that <span class="text-gradient">communicates ideas clearly and leaves a lasting impression.</span></p>
-          <p class="objective-support">I'm committed to continuously improving my editing and motion design skills, exploring emerging creative tools, and building long-term professional relationships through thoughtful, reliable, and high-quality work.</p>
+          <p class="objective-statement">Eight years of cutting footage comes down to one rule: if a frame doesn't move the story, it goes. Framo makes video for brands and teams worldwide that <span class="text-gradient">lands in the first 3 seconds and holds to the last frame.</span></p>
+          <p class="objective-support">Clear brief, honest timelines, revisions until the cut lands. Built for long-term work, not one-off jobs.</p>
         </blockquote>
       </div>
     </section>
@@ -577,21 +580,21 @@
         <div class="contact-info">
           <p class="eyebrow reveal"><span class="eyebrow-index">08</span> Contact</p>
           <h2 class="section-title reveal" id="contact-title">Send the footage. <span class="text-gradient">We cut it.</span></h2>
-          <p class="section-intro reveal">Have a project in mind? Tell me what you're working on, and let's explore how we can bring your vision to life.</p>
+          <p class="section-intro reveal">Have a project in mind? Tell us what you're working on, and the team will get back to you with how we'd cut it.</p>
 
           <ul class="contact-details reveal">
             <li>
               <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
               <div>
                 <span class="contact-label">Email</span>
-                <a href="mailto:timelinestudio.eg@gmail.com">timelinestudio.eg@gmail.com</a>
+                <a href="mailto:framostudio.eg@gmail.com">framostudio.eg@gmail.com</a>
               </div>
             </li>
             <li>
               <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4.5 4.5 0 0 1-2.3-2.3l.8-1-1-2z"/></svg></span>
               <div>
                 <span class="contact-label">WhatsApp</span>
-                <a href="https://wa.me/201123988588" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp: +20 112 398 8588">+20 112 398 8588</a>
+                <a href="https://wa.me/201133879828" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp: +20 113 387 9828">+20 113 387 9828</a>
               </div>
             </li>
             <li>
@@ -609,16 +612,16 @@
             js/script.js (shown as "Soon") so visitors never hit a broken page.
           -->
           <div class="social reveal">
-            <p class="contact-label" id="social-label">Find me online</p>
+            <p class="contact-label" id="social-label">Find us online</p>
             <ul class="social-list" aria-labelledby="social-label">
-              <li><a class="social-link" href="https://www.linkedin.com/in/mahmoud-elyan-271016423" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a class="social-link" href="https://www.instagram.com/elyanxx0/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a class="social-link" href="https://www.linkedin.com/in/framo-studio-989b5a451/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a class="social-link" href="https://www.instagram.com/framostudio.eg/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             </ul>
           </div>
         </div>
 
         <!--
-          CONTACT FORM — sent via FormSubmit to timelinestudio.eg@gmail.com.
+          CONTACT FORM — sent via FormSubmit to framostudio.eg@gmail.com.
           The endpoint and the one-time activation step are explained at the
           top of js/script.js (FORM_ENDPOINT).
         -->
@@ -661,7 +664,7 @@
 
           <div class="form-field">
             <label for="details">Project details <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="details" name="details" rows="5" required placeholder="Tell me about the project, deliverables, timeline, and any references."></textarea>
+            <textarea id="details" name="details" rows="5" required placeholder="Tell us about the project, deliverables, timeline, and any references."></textarea>
             <p class="field-error" id="details-error" aria-live="polite"></p>
           </div>
 
@@ -703,16 +706,23 @@
     </div>
   </footer>
 
-  <!-- Video modal — only used once real video URLs are set on project links -->
-  <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+  <!-- Style gallery: every video of one style. Filled by initStyleGallery() in js/script.js -->
+  <dialog class="video-modal style-gallery" id="video-modal" aria-labelledby="video-modal-title">
     <div class="video-modal-inner">
       <div class="video-modal-head">
-        <h2 class="video-modal-title" id="video-modal-title">Project video</h2>
-        <button class="video-modal-close" type="button" aria-label="Close video">
+        <div class="gallery-heading">
+          <p class="gallery-meta" data-gallery-meta></p>
+          <h2 class="video-modal-title" id="video-modal-title">Videos</h2>
+        </div>
+        <button class="video-modal-close" type="button" aria-label="Close videos">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <div class="video-frame"></div>
+      <div class="gallery-stage">
+        <div class="video-frame"></div>
+      </div>
+      <p class="gallery-now" data-gallery-now aria-live="polite"></p>
+      <ul class="gallery-thumbs" data-gallery-thumbs aria-label="Videos in this style"></ul>
     </div>
   </dialog>
 </body>

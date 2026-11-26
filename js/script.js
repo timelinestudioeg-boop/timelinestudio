@@ -16,8 +16,8 @@
      "https://formsubmit.co/ajax/YOUR_RANDOM_ALIAS"
    Leave FORM_ENDPOINT empty to fall back to opening the visitor's email app.
    -------------------------------------------------------------------------- */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/timelinestudio.eg@gmail.com";
-const CONTACT_EMAIL = "timelinestudio.eg@gmail.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/framostudio.eg@gmail.com";
+const CONTACT_EMAIL = "framostudio.eg@gmail.com";
 const THEME_KEY = "framo-theme";
 
 /* --------------------------------------------------------------------------
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNav();
   initReveal();
   initTimecode();
-  initProjectLinks();
+  initStyleGallery();
   initPlaceholderLinks();
   initContactForm();
   setCurrentYear();
@@ -294,69 +294,162 @@ function initTimecode() {
 }
 
 /* --------------------------------------------------------------------------
-   Project links & video modal
+   Work styles & style gallery
    --------------------------------------------------------------------------
-   Set data-video-url on a .project-link (YouTube, Vimeo or a direct .mp4/.webm
-   URL). Links without a real URL keep pointing to #contact as "Request Samples".
+   Each .project-card[data-style] is one editing style. Its videos are listed
+   in <script type="application/json" id="work-styles"> in index.html.
+   Clicking a card opens a gallery: a player on top, every video of that style
+   as thumbnails below.
    -------------------------------------------------------------------------- */
-function initProjectLinks() {
-  const links = document.querySelectorAll(".project-link[data-video-url]");
+function initStyleGallery() {
+  const dataEl = document.getElementById("work-styles");
   const modal = document.getElementById("video-modal");
-  const frame = modal && modal.querySelector(".video-frame");
-  const title = modal && modal.querySelector(".video-modal-title");
-  const closeBtn = modal && modal.querySelector(".video-modal-close");
-  const supportsDialog = modal && typeof modal.showModal === "function";
+  if (!dataEl || !modal) return;
 
-  links.forEach((link) => {
-    const url = (link.dataset.videoUrl || "").trim();
-    if (!url || url.startsWith("YOUR_")) return; // still a placeholder
+  let styles = {};
+  try {
+    styles = JSON.parse(dataEl.textContent);
+  } catch (error) {
+    console.error("work-styles JSON is not valid:", error);
+    return;
+  }
 
-    const card = link.closest(".project-card");
-    const badge = card && card.querySelector(".project-badge");
-    const label = link.querySelector(".project-link-label");
-    const projectTitle = link.dataset.projectTitle || "Project";
+  const frame = modal.querySelector(".video-frame");
+  const title = modal.querySelector(".video-modal-title");
+  const meta = modal.querySelector("[data-gallery-meta]");
+  const now = modal.querySelector("[data-gallery-now]");
+  const thumbs = modal.querySelector("[data-gallery-thumbs]");
+  const closeBtn = modal.querySelector(".video-modal-close");
+  const supportsDialog = typeof modal.showModal === "function";
+  const pad = (n) => String(n).padStart(2, "0");
 
-    if (badge) badge.remove();
-    if (label) label.textContent = "Watch Video";
-    link.href = url;
-    link.setAttribute("aria-label", `Watch video: ${projectTitle}`);
+  const videosOf = (key) =>
+    ((styles[key] && styles[key].videos) || []).filter((v) => v && v.url && !String(v.url).startsWith("YOUR_"));
 
-    const embed = getEmbed(url);
-    if (!embed || !supportsDialog) {
-      // Unknown host or no <dialog> support: open the video in a new tab.
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+  // Cards: show how many videos each style holds, open the gallery on click.
+  document.querySelectorAll(".project-card[data-style]").forEach((card) => {
+    const key = card.dataset.style;
+    const videos = videosOf(key);
+    const count = videos.length;
+    const button = card.querySelector("[data-open-style]");
+    const label = card.querySelector("[data-style-label]");
+    const badge = card.querySelector("[data-style-count]");
+    const name = (styles[key] && styles[key].title) || "this style";
+
+    if (!count) {
+      // No videos yet: send people to the contact form instead.
+      if (label) label.textContent = "Request samples";
+      if (badge) badge.remove();
+      if (button) button.addEventListener("click", () => document.getElementById("contact").scrollIntoView());
       return;
     }
 
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      title.textContent = projectTitle;
-      frame.replaceChildren(embed());
-      // YouTube Shorts are vertical — use a 9:16 player
-      modal.classList.toggle("video-modal--vertical", /youtube\.com\/shorts\//i.test(url));
-      modal.showModal();
+    const word = count === 1 ? "video" : "videos";
+    if (label) label.textContent = `View ${count} ${word}`;
+    if (badge) badge.textContent = `${count} ${word}`;
+    if (button) button.setAttribute("aria-label", `View ${count} ${word}: ${name}`);
+
+    card.classList.add("is-clickable");
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      open(key);
     });
   });
 
+  function open(key, index = 0) {
+    const videos = videosOf(key);
+    if (!videos.length) return;
+    if (!supportsDialog) {
+      window.open(videos[index].url, "_blank", "noopener");
+      return;
+    }
+
+    title.textContent = styles[key].title || "Videos";
+    meta.textContent = `Style · ${videos.length} ${videos.length === 1 ? "video" : "videos"}`;
+    thumbs.replaceChildren(
+      ...videos.map((video, i) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-thumb" + (isVertical(video) ? " gallery-thumb--vertical" : "");
+        btn.dataset.index = String(i);
+        btn.setAttribute("aria-label", `Play ${video.title || "video " + (i + 1)}`);
+
+        const pic = document.createElement("span");
+        pic.className = "gallery-thumb-pic";
+        const src = video.poster || youtubeThumb(video.url);
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          pic.append(img);
+        }
+        const num = document.createElement("span");
+        num.className = "gallery-thumb-num";
+        num.textContent = pad(i + 1);
+        const text = document.createElement("span");
+        text.className = "gallery-thumb-title";
+        text.textContent = video.title || `Video ${i + 1}`;
+
+        btn.append(pic, num, text);
+        btn.addEventListener("click", () => play(videos, i));
+        li.append(btn);
+        return li;
+      })
+    );
+    thumbs.hidden = videos.length < 2;
+    play(videos, index);
+    modal.showModal();
+  }
+
+  function play(videos, index) {
+    const video = videos[index];
+    const embed = getEmbed(video.url);
+    modal.classList.toggle("gallery--vertical", isVertical(video));
+    if (embed) {
+      frame.replaceChildren(embed());
+    } else {
+      // Unknown host: offer a link instead of a broken player.
+      const link = document.createElement("a");
+      link.href = video.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "gallery-external";
+      link.textContent = "Open video in a new tab";
+      frame.replaceChildren(link);
+    }
+    now.textContent = `${pad(index + 1)} / ${pad(videos.length)} · ${video.title || ""}`;
+    thumbs.querySelectorAll(".gallery-thumb").forEach((btn) => {
+      const active = Number(btn.dataset.index) === index;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-current", active ? "true" : "false");
+    });
+  }
+
   if (!supportsDialog) return;
-
   closeBtn.addEventListener("click", () => modal.close());
-
-  // Click on the backdrop (the dialog element itself) closes it.
   modal.addEventListener("click", (event) => {
     if (event.target === modal) modal.close();
   });
-
   // Remove the player on close so playback stops.
   modal.addEventListener("close", () => frame.replaceChildren());
+}
+
+function isVertical(video) {
+  return Boolean(video.vertical) || /youtube\.com\/shorts\//i.test(video.url);
+}
+
+function youtubeThumb(url) {
+  const id = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  return id ? `https://i.ytimg.com/vi/${id[1]}/hqdefault.jpg` : "";
 }
 
 /* Returns a factory that builds the right player element, or null. */
 function getEmbed(url) {
   const youtube = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
-  if (youtube) return () => makeIframe(`https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0`);
+  if (youtube) return () => makeIframe(`https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0&autoplay=1&playsinline=1`);
 
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo) return () => makeIframe(`https://player.vimeo.com/video/${vimeo[1]}`);
@@ -367,7 +460,8 @@ function getEmbed(url) {
       video.src = url;
       video.controls = true;
       video.playsInline = true;
-      video.preload = "metadata"; // no autoplay
+      video.preload = "metadata";
+      video.autoplay = true; // the visitor chose this video in the gallery
       return video;
     };
   }
@@ -379,7 +473,7 @@ function makeIframe(src) {
   iframe.src = src;
   iframe.title = "Project video player";
   iframe.loading = "lazy";
-  iframe.allow = "encrypted-media; picture-in-picture; fullscreen";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   iframe.allowFullscreen = true;
   return iframe;
 }
@@ -501,9 +595,9 @@ function initContactForm() {
       }
       form.reset();
       attempted = false;
-      setStatus("is-success", "<p><strong>Thank you — your inquiry has been sent.</strong> I'll get back to you by email as soon as possible.</p>");
+      setStatus("is-success", "<p><strong>Thank you — your inquiry has been sent.</strong> The team will get back to you by email as soon as possible.</p>");
     } catch (error) {
-      setStatus("is-error", `<p>Sorry, your inquiry couldn't be sent right now. Please email me directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`);
+      setStatus("is-error", `<p>Sorry, your inquiry couldn't be sent right now. Please email us directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`);
     } finally {
       submitBtn.disabled = false;
     }
