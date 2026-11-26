@@ -19,11 +19,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 
   <link rel="preload" href="assets/fonts/Framo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=framo16">
+  <link rel="stylesheet" href="css/style.css?v=framo18">
 
   <!-- Loaded in <head> (not deferred) so the saved theme is applied before first paint.
        All DOM-related setup inside the script waits for DOMContentLoaded. -->
-  <script src="js/script.js?v=framo16"></script>
+  <script src="js/script.js?v=framo18"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -621,7 +621,7 @@
         </div>
 
         <!--
-          CONTACT FORM — sent via FormSubmit to framostudio.eg@gmail.com.
+          CONTACT FORM — sent via Web3Forms to framostudio.eg@gmail.com (key in js/script.js).
           The endpoint and the one-time activation step are explained at the
           top of js/script.js (FORM_ENDPOINT).
         -->
@@ -668,7 +668,7 @@
             <p class="field-error" id="details-error" aria-live="polite"></p>
           </div>
 
-          <!-- Spam trap: hidden from people, bots that fill it are discarded by FormSubmit -->
+          <!-- Spam trap: hidden from people, bots that fill it are discarded by Web3Forms -->
           <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <button class="btn btn--primary btn--block" type="submit">
