@@ -6,18 +6,19 @@
 /* --------------------------------------------------------------------------
    CONFIGURATION
    --------------------------------------------------------------------------
-   FORM_ENDPOINT
-   Inquiries are delivered by FormSubmit (https://formsubmit.co) to the email
-   below — no account or backend needed.
-   ONE-TIME ACTIVATION: the first submission makes FormSubmit email an
-   "Activate Form" link to CONTACT_EMAIL. Click it once; after that every
-   inquiry arrives in that inbox. The activation email also offers a random
-   alias you can paste here instead of the address to keep it out of the code:
-     "https://formsubmit.co/ajax/YOUR_RANDOM_ALIAS"
-   Leave FORM_ENDPOINT empty to fall back to opening the visitor's email app.
+   FORM_ENDPOINT / WEB3FORMS_KEY
+   Inquiries are delivered by Web3Forms (https://web3forms.com) to the inbox
+   the access key was created for (framostudio.eg@gmail.com).
+   The access key is not a secret: it only lets this form send to that inbox.
+   Leave WEB3FORMS_KEY empty to fall back to opening the visitor's email app.
+   (FormSubmit was used before and was replaced on 2026-11-26: its server
+   answered with errors after ~30 s, so no inquiry reached the inbox.)
    -------------------------------------------------------------------------- */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/framostudio.eg@gmail.com";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "4ee2be8e-8c01-4fe5-9949-b7f136a65f57";
 const CONTACT_EMAIL = "framostudio.eg@gmail.com";
+const WHATSAPP_URL = "https://wa.me/201133879828";
+const SEND_TIMEOUT_MS = 20000; // give up after 20 s and show the email / WhatsApp fallback
 const THEME_KEY = "framo-theme";
 
 /* --------------------------------------------------------------------------
@@ -560,7 +561,7 @@ function initContactForm() {
 
     const data = new FormData(form);
 
-    if (FORM_ENDPOINT) {
+    if (FORM_ENDPOINT && WEB3FORMS_KEY && !WEB3FORMS_KEY.startsWith("PASTE_")) {
       await sendToEndpoint(data);
     } else {
       openEmailFallback(data);
@@ -570,26 +571,35 @@ function initContactForm() {
   async function sendToEndpoint(data) {
     submitBtn.disabled = true;
     setStatus("", "<p>Sending your inquiry…</p>");
-    // FormSubmit options: "_" fields configure the email, the rest become its rows.
+    // Web3Forms: access_key picks the inbox; the other fields become rows of the email.
     const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `New project inquiry — ${data.get("project_type")}`,
+      from_name: "Framo Studio website",
       name: data.get("name"),
-      email: data.get("email"), // FormSubmit uses this as the reply-to address
+      email: data.get("email"), // used as the reply-to address
       "Project type": data.get("project_type"),
       "Estimated budget": data.get("budget") || "Not specified",
       "Project details": data.get("details"),
-      _subject: `New project inquiry — ${data.get("project_type")}`,
-      _template: "table",
-      _honey: data.get("_honey") || "", // spam trap; real visitors leave it empty
+      botcheck: Boolean(data.get("_honey")), // spam trap; real visitors leave it empty
     };
+
+    // Never leave the visitor waiting forever if the service is slow.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+    const slowNote = window.setTimeout(() => {
+      setStatus("", "<p>Still sending… this can take a few seconds.</p>");
+    }, 4000);
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
       const result = await response.json().catch(() => ({}));
-      // FormSubmit reports failures (e.g. form not yet activated) as success: "false"
+      // Web3Forms reports failures as success: false with a message
       if (!response.ok || String(result.success) === "false") {
         throw new Error(result.message || `Request failed: ${response.status}`);
       }
@@ -597,8 +607,12 @@ function initContactForm() {
       attempted = false;
       setStatus("is-success", "<p><strong>Thank you — your inquiry has been sent.</strong> The team will get back to you by email as soon as possible.</p>");
     } catch (error) {
-      setStatus("is-error", `<p>Sorry, your inquiry couldn't be sent right now. Please email us directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`);
+      // The service's reason shows in the browser console.
+      console.warn("Contact form not delivered:", error.name === "AbortError" ? "timed out" : error.message);
+      setStatus("is-error", `<p>Sorry, your inquiry couldn't be sent right now. Please email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or message us on <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>`);
     } finally {
+      window.clearTimeout(timer);
+      window.clearTimeout(slowNote);
       submitBtn.disabled = false;
     }
   }
